@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Patient {
+  id        String   @id
+  name      String
+  vitals    Vitals?
+}
+
+model Vitals {
+  id               String  @id @default(uuid())
+  heartRate        Float
+  bloodPressureSys Float
+  bloodPressureDia Float
+  temperature      Float
+  patientId        String  @unique
+  patient          Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
